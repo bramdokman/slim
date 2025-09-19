@@ -1,0 +1,906 @@
+=== Symbol Results ===
+
+Vulnerability #1: GO-2025-3956
+    Unexpected paths returned from LookPath in os/exec
+  More info: https://pkg.go.dev/vuln/GO-2025-3956
+  Standard library
+    Found in: os/exec@go1.21
+    Fixed in: os/exec@go1.23.12
+    Example traces found:
+      #1: pkg/test/e2e/sensor/sensor.go:112:37: sensor.NewSensor calls exec.LookPath
+
+Vulnerability #2: GO-2025-3829
+    Moby firewalld reload removes bridge network isolation in
+    github.com/docker/docker
+  More info: https://pkg.go.dev/vuln/GO-2025-3829
+  Module: github.com/docker/docker
+    Found in: github.com/docker/docker@v20.10.21+incompatible
+    Fixed in: github.com/docker/docker@v28.0.0+incompatible
+    Example traces found:
+      #1: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls api.init
+      #2: pkg/docker/dockerutil/dockerutil.go:584:36: dockerutil.CopyFromContainer calls archive.NewDefaultArchiver
+      #3: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar
+      #4: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which calls archive.TarWithOptions
+      #5: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls archive.TarWithOptions
+      #6: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar
+      #7: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init
+      #8: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init, which calls blkiodev.init
+      #9: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do, which eventually calls client.CheckRedirect
+      #10: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which calls client.Client.ImageLoad
+      #11: pkg/imagebuilder/internalbuilder/engine.go:192:25: internalbuilder.Engine.Build calls daemon.Tag, which calls client.Client.ImageTag
+      #12: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls client.Client.NegotiateAPIVersion
+      #13: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls client.NewClientWithOpts
+      #14: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls client.errConnectionFailed.Error
+      #15: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which calls client.init
+      #16: pkg/app/master/inspectors/container/container_inspector.go:899:83: container.Inspector.isHostNetworked calls container.NetworkMode.IsHost
+      #17: pkg/app/master/inspectors/container/container_inspector.go:586:68: container.Inspector.RunContainer calls container.NetworkMode.IsUserDefined
+      #18: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init
+      #19: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls errdefs.FromStatusCode
+      #20: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errConflict.Unwrap
+      #21: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errForbidden.Unwrap
+      #22: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errInvalidParameter.Unwrap
+      #23: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errNotFound.Unwrap
+      #24: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errNotImplemented.Unwrap
+      #25: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errNotModified.Unwrap
+      #26: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errSystem.Unwrap
+      #27: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errUnauthorized.Unwrap
+      #28: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errUnavailable.Unwrap
+      #29: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errUnknown.Unwrap
+      #30: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls errdefs.init
+      #31: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls events.init
+      #32: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls fileutils.Matches
+      #33: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls fileutils.NewPatternMatcher
+      #34: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.Pattern.Exclusion
+      #35: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.Pattern.String
+      #36: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.PatternMatcher.Exclusions
+      #37: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.PatternMatcher.Matches
+      #38: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.PatternMatcher.Patterns
+      #39: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls fileutils.init
+      #40: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls filters.init
+      #41: pkg/app/master/docker/dockerclient/client.go:107:40: dockerclient.New calls dockerclient.NewClientFromEnv, which eventually calls homedir.Get
+      #42: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls homedir.init
+      #43: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls idtools.IdentityMapping.Empty
+      #44: pkg/docker/dockerutil/dockerutil.go:595:32: dockerutil.CopyFromContainer calls idtools.IdentityMapping.GIDs
+      #45: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls idtools.IdentityMapping.RootPair
+      #46: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls idtools.IdentityMapping.ToContainer
+      #47: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls idtools.IdentityMapping.ToHost
+      #48: pkg/docker/dockerutil/dockerutil.go:594:32: dockerutil.CopyFromContainer calls idtools.IdentityMapping.UIDs
+      #49: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls idtools.MkdirAllAndChownNew
+      #50: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls idtools.NewIDMappingsFromMaps
+      #51: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls idtools.init
+      #52: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls image.init
+      #53: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls ioutils.NewReadCloserWrapper
+      #54: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls ioutils.NewWriteCloserWrapper
+      #55: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls ioutils.ReadCloserWrapper.Close
+      #56: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls ioutils.init
+      #57: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls ioutils.writeCloserWrapper.Close
+      #58: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls jsonmessage.DisplayJSONMessagesStream
+      #59: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls jsonmessage.DisplayJSONMessagesToStream
+      #60: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls jsonmessage.JSONError.Error
+      #61: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls jsonmessage.init
+      #62: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init, which calls mount.init
+      #63: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which eventually calls network.init
+      #64: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.BufioReaderPool.Get
+      #65: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.BufioReaderPool.NewReadCloserWrapper
+      #66: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.BufioReaderPool.Put
+      #67: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.BufioWriterPool.Get
+      #68: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.BufioWriterPool.NewWriteCloserWrapper
+      #69: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.BufioWriterPool.Put
+      #70: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.NewReadCloserWrapper
+      #71: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.NewWriteCloserWrapper
+      #72: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls pools.init
+      #73: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls pools.newBufferPoolWithSize
+      #74: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls pools.newBufioReaderPoolWithSize
+      #75: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls pools.newBufioWriterPoolWithSize
+      #76: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls registry.init
+      #77: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which eventually calls runtime.init
+      #78: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls stdcopy.StdCopy
+      #79: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls stdcopy.init
+      #80: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls stdcopy.init
+      #81: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init, which calls strslice.init
+      #82: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls swarm.init
+      #83: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Chtimes
+      #84: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.LUtimesNano
+      #85: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls system.Lgetxattr
+      #86: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Lsetxattr
+      #87: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Mkdev
+      #88: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.MkdirAll
+      #89: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Mknod
+      #90: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.OpenFileSequential
+      #91: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls system.OpenSequential
+      #92: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Stat
+      #93: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.GID
+      #94: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.IsDir
+      #95: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.Mode
+      #96: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.UID
+      #97: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls system.init
+      #98: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls time.init
+      #99: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which calls types.init
+      #100: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls versions.GreaterThan
+      #101: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls versions.LessThan
+      #102: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls versions.init
+      #103: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls volume.init
+
+Vulnerability #3: GO-2025-3751
+    Sensitive headers not cleared on cross-origin redirect in net/http
+  More info: https://pkg.go.dev/vuln/GO-2025-3751
+  Standard library
+    Found in: net/http@go1.21
+    Fixed in: net/http@go1.23.10
+    Example traces found:
+      #1: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do
+      #2: pkg/app/master/kubernetes/manifests.go:45:8: kubernetes.ManifestsFromFiles calls resource.Result.Infos, which eventually calls http.Client.Get
+      #3: pkg/app/master/kubernetes/manifests.go:45:8: kubernetes.ManifestsFromFiles calls resource.Result.Infos, which eventually calls http.Get
+
+Vulnerability #4: GO-2025-3750
+    Inconsistent handling of O_CREATE|O_EXCL on Unix and Windows in os in
+    syscall
+  More info: https://pkg.go.dev/vuln/GO-2025-3750
+  Standard library
+    Found in: os@go1.21
+    Fixed in: os@go1.23.10
+    Platforms: windows
+    Example traces found:
+      #1: pkg/util/fsutil/fsutil.go:566:21: fsutil.CopyRegularFile calls os.Chmod
+      #2: pkg/util/fsutil/fsutil.go:578:23: fsutil.CopyRegularFile calls os.Chown
+      #3: pkg/util/fsutil/fsutil.go:1225:22: fsutil.ArchiveDir calls os.Create
+      #4: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls httpcache.cachingReadCloser.Read, which eventually calls os.CreateTemp
+      #5: pkg/app/sensor/artifacts/artifacts.go:373:34: artifacts.artifactor.Archive calls ioutil.ReadDir, which calls os.File.Readdir
+      #6: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls os.File.Readdirnames
+      #7: pkg/app/sensor/app.go:192:26: sensor.newSensor calls os.Getwd
+      #8: pkg/util/fsutil/fsutil.go:387:24: fsutil.CopySymlinkFile calls os.Lchown
+      #9: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls os.Link
+      #10: pkg/util/fsutil/fsutil.go:375:27: fsutil.CopySymlinkFile calls os.Lstat
+      #11: pkg/util/fsutil/fsutil.go:460:17: fsutil.cloneDirPath calls os.Mkdir
+      #12: pkg/util/fsutil/fsutil.go:1086:19: fsutil.PrepareReleaseStateDirs calls os.MkdirAll
+      #13: pkg/app/master/update/update.go:279:34: update.unpackRelease calls unpackit.Unpack, which eventually calls os.MkdirTemp
+      #14: pkg/third_party/madmo/fanotify/fanotify.go:178:92: fanotify.NotifyFD.GetEvent calls os.NewFile
+      #15: pkg/docker/dockerimage/dockerimage.go:1608:23: dockerimage.FileDataFromTar calls os.Open
+      #16: pkg/util/fsutil/fsutil.go:195:24: fsutil.Touch calls os.OpenFile
+      #17: pkg/app/master/kubernetes/kubectl.go:157:28: kubernetes.kubectl.PortForward calls exec.Cmd.StdoutPipe, which calls os.Pipe
+      #18: pkg/app/sensor/artifacts/artifacts.go:2005:29: artifacts.artifactStore.enumerateArtifacts calls os.ReadDir
+      #19: pkg/test/e2e/sensor/sensor.go:486:28: sensor.Sensor.SensorLogs calls os.ReadFile
+      #20: pkg/docker/dockerutil/dockerutil.go:686:12: dockerutil.PrepareContainerDataArchive calls os.Remove
+      #21: pkg/util/fsutil/fsutil.go:178:21: fsutil.Remove calls os.RemoveAll
+      #22: pkg/app/master/update/update.go:290:21: update.unpackRelease calls os.Rename
+      #23: pkg/app/master/kubernetes/kubectl.go:162:21: kubernetes.kubectl.PortForward calls exec.Cmd.Start, which calls os.StartProcess
+      #24: pkg/util/fsutil/fsutil.go:1344:22: fsutil.LoadStructFromFile calls os.Stat
+      #25: pkg/util/fsutil/fsutil.go:369:18: fsutil.CopySymlinkFile calls os.Symlink
+      #26: pkg/docker/dockerfile/reverse/reverse.go:652:25: reverse.SaveDockerfileData calls ioutil.WriteFile, which calls os.WriteFile
+      #27: pkg/app/master/commands/cliprompt.go:58:27: commands.NewInteractiveApp calls prompt.New, which eventually calls syscall.Open
+
+Vulnerability #5: GO-2025-3595
+    Incorrect Neutralization of Input During Web Page Generation in x/net in
+    golang.org/x/net
+  More info: https://pkg.go.dev/vuln/GO-2025-3595
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.30.0
+    Fixed in: golang.org/x/net@v0.38.0
+    Example traces found:
+      #1: pkg/app/master/inspectors/probes/http/crawler.go:157:10: http.crawl calls colly.Collector.Visit, which eventually calls html.Parse
+      #2: pkg/app/master/inspectors/probes/http/crawler.go:157:10: http.crawl calls colly.Collector.Visit, which eventually calls html.Tokenizer.Next
+
+Vulnerability #6: GO-2025-3563
+    Request smuggling due to acceptance of invalid chunked data in net/http
+  More info: https://pkg.go.dev/vuln/GO-2025-3563
+  Standard library
+    Found in: net/http/internal@go1.21
+    Fixed in: net/http/internal@go1.23.8
+    Example traces found:
+      #1: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls internal.chunkedReader.Read
+
+Vulnerability #7: GO-2025-3528
+    containerd has an integer overflow in User ID handling in
+    github.com/containerd/containerd
+  More info: https://pkg.go.dev/vuln/GO-2025-3528
+  Module: github.com/containerd/containerd
+    Found in: github.com/containerd/containerd@v1.5.8
+    Fixed in: github.com/containerd/containerd@v1.6.38
+    Example traces found:
+      #1: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls log.init
+      #2: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls sys.init
+      #3: pkg/app/sensor/monitors/composite.go:232:15: monitors.monitor.Done calls sync.Once.Do, which eventually calls userns.RunningInUserNS
+      #4: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls userns.RunningInUserNS
+      #5: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls userns.init
+
+Vulnerability #8: GO-2025-3503
+    HTTP Proxy bypass using IPv6 Zone IDs in golang.org/x/net
+  More info: https://pkg.go.dev/vuln/GO-2025-3503
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.30.0
+    Fixed in: golang.org/x/net@v0.36.0
+    Example traces found:
+      #1: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls proxy.PerHost.AddFromString
+      #2: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do, which eventually calls proxy.PerHost.Dial
+
+Vulnerability #9: GO-2025-3447
+    Timing sidechannel for P-256 on ppc64le in crypto/internal/nistec
+  More info: https://pkg.go.dev/vuln/GO-2025-3447
+  Standard library
+    Found in: crypto/internal/nistec@go1.21
+    Fixed in: crypto/internal/nistec@go1.22.12
+    Platforms: ppc64le
+    Example traces found:
+      #1: pkg/app/master/docker/dockerclient/client.go:59:47: dockerclient.New calls dockerclient.NewVersionedTLSClientFromBytes, which eventually calls nistec.P256Point.ScalarBaseMult
+      #2: pkg/app/master/update/update.go:330:20: update.updateFile calls update.Apply, which eventually calls nistec.P256Point.ScalarMult
+      #3: pkg/app/master/docker/dockerclient/client.go:59:47: dockerclient.New calls dockerclient.NewVersionedTLSClientFromBytes, which eventually calls nistec.P256Point.SetBytes
+
+Vulnerability #10: GO-2025-3420
+    Sensitive headers incorrectly sent after cross-domain redirect in net/http
+  More info: https://pkg.go.dev/vuln/GO-2025-3420
+  Standard library
+    Found in: net/http@go1.21
+    Fixed in: net/http@go1.22.11
+    Example traces found:
+      #1: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do
+      #2: pkg/app/master/kubernetes/manifests.go:45:8: kubernetes.ManifestsFromFiles calls resource.Result.Infos, which eventually calls http.Client.Get
+      #3: pkg/app/master/kubernetes/manifests.go:45:8: kubernetes.ManifestsFromFiles calls resource.Result.Infos, which eventually calls http.Get
+
+Vulnerability #11: GO-2025-3373
+    Usage of IPv6 zone IDs can bypass URI name constraints in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2025-3373
+  Standard library
+    Found in: crypto/x509@go1.21
+    Fixed in: crypto/x509@go1.22.11
+    Example traces found:
+      #1: pkg/app/master/docker/dockerclient/client.go:59:47: dockerclient.New calls dockerclient.NewVersionedTLSClientFromBytes, which calls x509.CertPool.AppendCertsFromPEM
+      #2: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls http.readWriteCloserBody.Read, which eventually calls x509.Certificate.Verify
+      #3: pkg/app/master/inspectors/probes/http/wsclient.go:63:46: http.WebsocketClient.Connect calls websocket.Dialer.Dial, which eventually calls x509.Certificate.VerifyHostname
+      #4: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls x509.DecryptPEMBlock
+      #5: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls x509.HostnameError.Error
+      #6: pkg/app/master/docker/dockerclient/client.go:59:47: dockerclient.New calls dockerclient.NewVersionedTLSClientFromBytes, which eventually calls x509.ParseCertificate
+      #7: pkg/app/master/docker/dockerclient/client.go:59:47: dockerclient.New calls dockerclient.NewVersionedTLSClientFromBytes, which eventually calls x509.ParseECPrivateKey
+      #8: pkg/app/master/docker/dockerclient/client.go:59:47: dockerclient.New calls dockerclient.NewVersionedTLSClientFromBytes, which eventually calls x509.ParsePKCS1PrivateKey
+      #9: pkg/app/master/docker/dockerclient/client.go:59:47: dockerclient.New calls dockerclient.NewVersionedTLSClientFromBytes, which eventually calls x509.ParsePKCS8PrivateKey
+      #10: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls x509.SystemCertPool
+
+Vulnerability #12: GO-2024-3333
+    Non-linear parsing of case-insensitive content in golang.org/x/net/html
+  More info: https://pkg.go.dev/vuln/GO-2024-3333
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.30.0
+    Fixed in: golang.org/x/net@v0.33.0
+    Example traces found:
+      #1: pkg/app/master/inspectors/probes/http/crawler.go:157:10: http.crawl calls colly.Collector.Visit, which eventually calls html.Parse
+
+Vulnerability #13: GO-2024-3110
+    Can be confused to create empty files/directories on the host in
+    github.com/opencontainers/runc
+  More info: https://pkg.go.dev/vuln/GO-2024-3110
+  Module: github.com/opencontainers/runc
+    Found in: github.com/opencontainers/runc@v1.0.2
+    Fixed in: github.com/opencontainers/runc@v1.1.14
+    Example traces found:
+      #1: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls user.init
+
+Vulnerability #14: GO-2024-3106
+    Stack exhaustion in Decoder.Decode in encoding/gob
+  More info: https://pkg.go.dev/vuln/GO-2024-3106
+  Standard library
+    Found in: encoding/gob@go1.21
+    Fixed in: encoding/gob@go1.22.7
+    Example traces found:
+      #1: pkg/app/master/inspectors/probes/http/crawler.go:157:10: http.crawl calls colly.Collector.Visit, which eventually calls gob.Decoder.Decode
+
+Vulnerability #15: GO-2024-2963
+    Denial of service due to improper 100-continue handling in net/http
+  More info: https://pkg.go.dev/vuln/GO-2024-2963
+  Standard library
+    Found in: net/http@go1.21
+    Fixed in: net/http@go1.21.12
+    Example traces found:
+      #1: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do
+      #2: pkg/app/master/kubernetes/manifests.go:45:8: kubernetes.ManifestsFromFiles calls resource.Result.Infos, which eventually calls http.Client.Get
+      #3: pkg/app/master/kubernetes/manifests.go:45:8: kubernetes.ManifestsFromFiles calls resource.Result.Infos, which eventually calls http.Get
+
+Vulnerability #16: GO-2024-2888
+    Mishandling of corrupt central directory record in archive/zip
+  More info: https://pkg.go.dev/vuln/GO-2024-2888
+  Standard library
+    Found in: archive/zip@go1.21
+    Fixed in: archive/zip@go1.21.11
+    Example traces found:
+      #1: pkg/app/master/update/update.go:279:34: update.unpackRelease calls unpackit.Unpack, which eventually calls zip.NewReader
+
+Vulnerability #17: GO-2024-2887
+    Unexpected behavior from Is methods for IPv4-mapped IPv6 addresses in
+    net/netip
+  More info: https://pkg.go.dev/vuln/GO-2024-2887
+  Standard library
+    Found in: net/netip@go1.21
+    Fixed in: net/netip@go1.21.11
+    Example traces found:
+      #1: pkg/app/master/inspectors/probes/http/internal/client.go:196:32: internal.DialWithDialerContext calls net.Dialer.DialContext, which eventually calls netip.Addr.IsLoopback
+      #2: pkg/app/master/inspectors/probes/http/internal/client.go:196:32: internal.DialWithDialerContext calls net.Dialer.DialContext, which eventually calls netip.Addr.IsMulticast
+
+Vulnerability #18: GO-2024-2687
+    HTTP/2 CONTINUATION flood in net/http
+  More info: https://pkg.go.dev/vuln/GO-2024-2687
+  Standard library
+    Found in: net/http@go1.21
+    Fixed in: net/http@go1.21.9
+    Example traces found:
+      #1: pkg/app/master/inspectors/probes/http/crawler.go:9:2: http.init calls colly.init, which eventually calls http.CanonicalHeaderKey
+      #2: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do
+      #3: pkg/app/master/kubernetes/manifests.go:45:8: kubernetes.ManifestsFromFiles calls resource.Result.Infos, which eventually calls http.Client.Get
+      #4: pkg/app/master/kubernetes/manifests.go:45:8: kubernetes.ManifestsFromFiles calls resource.Result.Infos, which eventually calls http.Get
+      #5: pkg/app/master/inspectors/probes/http/custom_probe.go:635:17: http.newHTTPRequestFromCmd calls http.Header.Add
+      #6: pkg/app/master/inspectors/container/container_inspector.go:1103:13: container.Inspector.ShowContainerLogs calls bufio.Writer.Flush, which eventually calls http.Header.Del
+      #7: pkg/app/master/inspectors/probes/http/internal/client.go:420:20: internal.FCGIClient.Request calls http.Header.Get
+      #8: pkg/app/master/version/version.go:191:16: version.Check calls http.Header.Set
+      #9: pkg/app/master/version/version.go:185:29: version.Check calls http.NewRequest
+      #10: pkg/app/master/inspectors/probes/http/custom_probe.go:621:40: http.newHTTPRequestFromCmd calls http.NewRequestWithContext
+      #11: pkg/app/master/inspectors/probes/http/wsclient.go:63:46: http.WebsocketClient.Connect calls websocket.Dialer.Dial, which eventually calls http.ProxyFromEnvironment
+      #12: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls http.ReadResponse
+      #13: pkg/app/master/inspectors/probes/http/wsclient.go:63:46: http.WebsocketClient.Connect calls websocket.Dialer.Dial, which eventually calls http.Request.AddCookie
+      #14: pkg/app/master/inspectors/probes/http/internal/fastcgi.go:179:31: internal.FastCGITransport.buildEnv calls http.Request.BasicAuth
+      #15: pkg/app/master/inspectors/probes/http/custom_probe.go:639:19: http.newHTTPRequestFromCmd calls http.Request.SetBasicAuth
+      #16: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls http.Request.Write
+      #17: pkg/app/master/inspectors/probes/http/wsclient.go:63:46: http.WebsocketClient.Connect calls websocket.Dialer.Dial, which eventually calls http.Response.Cookies
+      #18: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls httpcache.cachingReadCloser.Read, which eventually calls http.Response.Write
+      #19: pkg/app/master/update/update.go:389:20: update.progressReader.Close calls http.body.Close
+      #20: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls http.body.Read
+      #21: pkg/app/master/update/update.go:389:20: update.progressReader.Close calls http.bodyEOFSignal.Close
+      #22: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls http.bodyEOFSignal.Read
+      #23: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls io.LimitedReader.Read, which calls http.bodyLocked.Read
+      #24: pkg/app/master/inspectors/container/container_inspector.go:1106:25: container.Inspector.ShowContainerLogs calls bytes.Buffer.WriteTo, which calls http.bufioFlushWriter.Write
+      #25: pkg/app/master/update/update.go:389:20: update.progressReader.Close calls http.cancelTimerBody.Close
+      #26: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls http.cancelTimerBody.Read
+      #27: pkg/app/master/update/update.go:389:20: update.progressReader.Close calls http.gzipReader.Close
+      #28: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls http.gzipReader.Read
+      #29: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls http.http2ConnectionError.Error
+      #30: pkg/test/e2e/sensor/sensor.go:512:15: sensor.Sensor.PrintState calls fmt.Fprintln, which eventually calls http.http2ErrCode.String
+      #31: pkg/test/e2e/sensor/sensor.go:512:15: sensor.Sensor.PrintState calls fmt.Fprintln, which eventually calls http.http2FrameHeader.String
+      #32: pkg/test/e2e/sensor/sensor.go:512:15: sensor.Sensor.PrintState calls fmt.Fprintln, which eventually calls http.http2FrameType.String
+      #33: pkg/test/e2e/sensor/sensor.go:512:15: sensor.Sensor.PrintState calls fmt.Fprintln, which eventually calls http.http2FrameWriteRequest.String
+      #34: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls http.http2GoAwayError.Error
+      #35: pkg/test/e2e/sensor/sensor.go:512:15: sensor.Sensor.PrintState calls fmt.Fprintln, which eventually calls http.http2Setting.String
+      #36: pkg/test/e2e/sensor/sensor.go:512:15: sensor.Sensor.PrintState calls fmt.Fprintln, which eventually calls http.http2SettingID.String
+      #37: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls http.http2StreamError.Error
+      #38: pkg/app/master/inspectors/container/container_inspector.go:1103:13: container.Inspector.ShowContainerLogs calls bufio.Writer.Flush, which calls http.http2chunkWriter.Write
+      #39: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls http.http2connError.Error
+      #40: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls http.http2duplicatePseudoHeaderError.Error
+      #41: pkg/app/master/update/update.go:389:20: update.progressReader.Close calls http.http2gzipReader.Close
+      #42: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls http.http2gzipReader.Read
+      #43: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls http.http2headerFieldNameError.Error
+      #44: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls http.http2headerFieldValueError.Error
+      #45: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls http.http2pseudoHeaderError.Error
+      #46: pkg/app/master/update/update.go:389:20: update.progressReader.Close calls http.http2requestBody.Close
+      #47: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls http.http2requestBody.Read
+      #48: pkg/test/e2e/sensor/sensor.go:512:15: sensor.Sensor.PrintState calls fmt.Fprintln, which calls http.http2responseWriter.Write
+      #49: pkg/app/master/inspectors/container/container_inspector.go:1106:25: container.Inspector.ShowContainerLogs calls bytes.Buffer.WriteTo, which eventually calls http.http2responseWriter.WriteString
+      #50: pkg/app/master/inspectors/container/container_inspector.go:1103:13: container.Inspector.ShowContainerLogs calls bufio.Writer.Flush, which calls http.http2stickyErrWriter.Write
+      #51: pkg/app/master/update/update.go:389:20: update.progressReader.Close calls http.http2transportResponseBody.Close
+      #52: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls http.http2transportResponseBody.Read
+      #53: pkg/test/e2e/sensor/sensor.go:512:15: sensor.Sensor.PrintState calls fmt.Fprintln, which eventually calls http.http2writeData.String
+      #54: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls io.LimitedReader.Read, which calls http.maxBytesReader.Read
+      #55: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls io.LimitedReader.Read, which calls http.persistConn.Read
+      #56: pkg/docker/dockerutil/dockerutil.go:670:23: dockerutil.PrepareContainerDataArchive calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #57: pkg/app/master/inspectors/container/container_inspector.go:1103:13: container.Inspector.ShowContainerLogs calls bufio.Writer.Flush, which calls http.persistConnWriter.Write
+      #58: pkg/app/master/update/update.go:389:20: update.progressReader.Close calls http.readTrackingBody.Close
+      #59: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls http.readTrackingBody.Read
+      #60: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls http.readWriteCloserBody.Read
+      #61: pkg/app/master/inspectors/container/container_inspector.go:1106:25: container.Inspector.ShowContainerLogs calls bytes.Buffer.WriteTo, which calls http.response.Write
+      #62: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls http.transportReadFromServerError.Error
+
+Vulnerability #19: GO-2024-2600
+    Incorrect forwarding of sensitive headers and cookies on HTTP redirect in
+    net/http
+  More info: https://pkg.go.dev/vuln/GO-2024-2600
+  Standard library
+    Found in: net/http@go1.21
+    Fixed in: net/http@go1.21.8
+    Example traces found:
+      #1: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do, which eventually calls cookiejar.Jar.Cookies
+      #2: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do, which eventually calls cookiejar.Jar.SetCookies
+      #3: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do
+      #4: pkg/app/master/kubernetes/manifests.go:45:8: kubernetes.ManifestsFromFiles calls resource.Result.Infos, which eventually calls http.Client.Get
+      #5: pkg/app/master/kubernetes/manifests.go:45:8: kubernetes.ManifestsFromFiles calls resource.Result.Infos, which eventually calls http.Get
+
+Vulnerability #20: GO-2024-2599
+    Memory exhaustion in multipart form parsing in net/textproto and net/http
+  More info: https://pkg.go.dev/vuln/GO-2024-2599
+  Standard library
+    Found in: net/textproto@go1.21
+    Fixed in: net/textproto@go1.21.8
+    Example traces found:
+      #1: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls textproto.Reader.ReadLine
+      #2: pkg/app/master/inspectors/probes/http/internal/client.go:414:38: internal.FCGIClient.Request calls textproto.Reader.ReadMIMEHeader
+
+Vulnerability #21: GO-2024-2598
+    Verify panics on certificates with an unknown public key algorithm in
+    crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2024-2598
+  Standard library
+    Found in: crypto/x509@go1.21
+    Fixed in: crypto/x509@go1.21.8
+    Example traces found:
+      #1: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls http.readWriteCloserBody.Read, which eventually calls x509.Certificate.Verify
+
+Vulnerability #22: GO-2023-2382
+    Denial of service via chunk extensions in net/http
+  More info: https://pkg.go.dev/vuln/GO-2023-2382
+  Standard library
+    Found in: net/http/internal@go1.21
+    Fixed in: net/http/internal@go1.21.5
+    Example traces found:
+      #1: pkg/app/master/update/update.go:373:26: update.progressReader.Read calls internal.chunkedReader.Read
+
+Vulnerability #23: GO-2023-2186
+    Incorrect detection of reserved device names on Windows in path/filepath
+  More info: https://pkg.go.dev/vuln/GO-2023-2186
+  Standard library
+    Found in: path/filepath@go1.21
+    Fixed in: path/filepath@go1.21.4
+    Example traces found:
+      #1: pkg/docker/dockerimage/dockerimage.go:1618:22: dockerimage.FileDataFromTar calls tar.Reader.Next, which calls filepath.IsLocal
+
+Vulnerability #24: GO-2023-2185
+    Insecure parsing of Windows paths with a \??\ prefix in path/filepath
+  More info: https://pkg.go.dev/vuln/GO-2023-2185
+  Standard library
+    Found in: internal/safefilepath@go1.21
+    Fixed in: internal/safefilepath@go1.21.4
+    Platforms: windows
+    Example traces found:
+      #1: pkg/util/fsutil/fsutil.go:906:26: fsutil.FileDir calls filepath.Abs
+      #2: pkg/util/fsutil/fsutil.go:906:26: fsutil.FileDir calls filepath.Abs
+      #3: pkg/app/master/inspectors/probes/http/internal/client.go:527:54: internal.FCGIClient.PostFile calls filepath.Base
+      #4: pkg/app/master/inspectors/probes/http/internal/client.go:527:54: internal.FCGIClient.PostFile calls filepath.Base
+      #5: pkg/docker/dockerimage/dockerimage.go:1631:28: dockerimage.FileDataFromTar calls filepath.Clean
+      #6: pkg/docker/dockerimage/dockerimage.go:1631:28: dockerimage.FileDataFromTar calls filepath.Clean
+      #7: pkg/util/fsutil/fsutil.go:908:21: fsutil.FileDir calls filepath.Dir
+      #8: pkg/util/fsutil/fsutil.go:908:21: fsutil.FileDir calls filepath.Dir
+      #9: pkg/app/sensor/artifacts/artifacts.go:2848:44: artifacts.findSymlinks calls filepath.EvalSymlinks
+      #10: pkg/app/sensor/artifacts/artifacts.go:2848:44: artifacts.findSymlinks calls filepath.EvalSymlinks
+      #11: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do, which eventually calls filepath.Glob
+      #12: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do, which eventually calls filepath.Glob
+      #13: pkg/docker/dockerimage/dockerimage.go:1618:22: dockerimage.FileDataFromTar calls tar.Reader.Next, which calls filepath.IsLocal
+      #14: pkg/docker/dockerimage/dockerimage.go:1618:22: dockerimage.FileDataFromTar calls tar.Reader.Next, which calls filepath.IsLocal
+      #15: pkg/app/master/inspectors/container/container_inspector.go:1330:36: container.Inspector.HasCollectedData calls filepath.Join
+      #16: pkg/app/master/inspectors/container/container_inspector.go:1330:36: container.Inspector.HasCollectedData calls filepath.Join
+      #17: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls filepath.Rel
+      #18: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls filepath.Rel
+      #19: pkg/app/master/update/update.go:279:34: update.unpackRelease calls unpackit.Unpack, which eventually calls filepath.Split
+      #20: pkg/app/master/update/update.go:279:34: update.unpackRelease calls unpackit.Unpack, which eventually calls filepath.Split
+      #21: pkg/app/master/kubernetes/kubectl.go:162:21: kubernetes.kubectl.PortForward calls exec.Cmd.Start, which eventually calls filepath.VolumeName
+      #22: pkg/app/master/kubernetes/kubectl.go:162:21: kubernetes.kubectl.PortForward calls exec.Cmd.Start, which eventually calls filepath.VolumeName
+      #23: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk
+      #24: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk
+
+Vulnerability #25: GO-2023-1701
+    Docker Swarm encrypted overlay network with a single endpoint is
+    unauthenticated in github.com/docker/docker
+  More info: https://pkg.go.dev/vuln/GO-2023-1701
+  Module: github.com/docker/docker
+    Found in: github.com/docker/docker@v20.10.21+incompatible
+    Fixed in: github.com/docker/docker@v20.10.24+incompatible
+    Example traces found:
+      #1: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls api.init
+      #2: pkg/docker/dockerutil/dockerutil.go:584:36: dockerutil.CopyFromContainer calls archive.NewDefaultArchiver
+      #3: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar
+      #4: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which calls archive.TarWithOptions
+      #5: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls archive.TarWithOptions
+      #6: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar
+      #7: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init
+      #8: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init, which calls blkiodev.init
+      #9: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do, which eventually calls client.CheckRedirect
+      #10: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which calls client.Client.ImageLoad
+      #11: pkg/imagebuilder/internalbuilder/engine.go:192:25: internalbuilder.Engine.Build calls daemon.Tag, which calls client.Client.ImageTag
+      #12: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls client.Client.NegotiateAPIVersion
+      #13: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls client.NewClientWithOpts
+      #14: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls client.errConnectionFailed.Error
+      #15: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which calls client.init
+      #16: pkg/app/master/inspectors/container/container_inspector.go:899:83: container.Inspector.isHostNetworked calls container.NetworkMode.IsHost
+      #17: pkg/app/master/inspectors/container/container_inspector.go:586:68: container.Inspector.RunContainer calls container.NetworkMode.IsUserDefined
+      #18: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init
+      #19: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls errdefs.FromStatusCode
+      #20: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errConflict.Unwrap
+      #21: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errForbidden.Unwrap
+      #22: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errInvalidParameter.Unwrap
+      #23: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errNotFound.Unwrap
+      #24: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errNotImplemented.Unwrap
+      #25: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errNotModified.Unwrap
+      #26: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errSystem.Unwrap
+      #27: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errUnauthorized.Unwrap
+      #28: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errUnavailable.Unwrap
+      #29: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errUnknown.Unwrap
+      #30: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls errdefs.init
+      #31: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls events.init
+      #32: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls fileutils.Matches
+      #33: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls fileutils.NewPatternMatcher
+      #34: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.Pattern.Exclusion
+      #35: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.Pattern.String
+      #36: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.PatternMatcher.Exclusions
+      #37: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.PatternMatcher.Matches
+      #38: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.PatternMatcher.Patterns
+      #39: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls fileutils.init
+      #40: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls filters.init
+      #41: pkg/app/master/docker/dockerclient/client.go:107:40: dockerclient.New calls dockerclient.NewClientFromEnv, which eventually calls homedir.Get
+      #42: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls homedir.init
+      #43: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls idtools.IdentityMapping.Empty
+      #44: pkg/docker/dockerutil/dockerutil.go:595:32: dockerutil.CopyFromContainer calls idtools.IdentityMapping.GIDs
+      #45: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls idtools.IdentityMapping.RootPair
+      #46: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls idtools.IdentityMapping.ToContainer
+      #47: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls idtools.IdentityMapping.ToHost
+      #48: pkg/docker/dockerutil/dockerutil.go:594:32: dockerutil.CopyFromContainer calls idtools.IdentityMapping.UIDs
+      #49: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls idtools.MkdirAllAndChownNew
+      #50: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls idtools.NewIDMappingsFromMaps
+      #51: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls idtools.init
+      #52: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls image.init
+      #53: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls ioutils.NewReadCloserWrapper
+      #54: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls ioutils.NewWriteCloserWrapper
+      #55: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls ioutils.ReadCloserWrapper.Close
+      #56: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls ioutils.init
+      #57: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls ioutils.writeCloserWrapper.Close
+      #58: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls jsonmessage.DisplayJSONMessagesStream
+      #59: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls jsonmessage.DisplayJSONMessagesToStream
+      #60: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls jsonmessage.JSONError.Error
+      #61: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls jsonmessage.init
+      #62: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init, which calls mount.init
+      #63: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which eventually calls network.init
+      #64: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.BufioReaderPool.Get
+      #65: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.BufioReaderPool.NewReadCloserWrapper
+      #66: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.BufioReaderPool.Put
+      #67: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.BufioWriterPool.Get
+      #68: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.BufioWriterPool.NewWriteCloserWrapper
+      #69: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.BufioWriterPool.Put
+      #70: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.NewReadCloserWrapper
+      #71: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.NewWriteCloserWrapper
+      #72: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls pools.init
+      #73: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls pools.newBufferPoolWithSize
+      #74: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls pools.newBufioReaderPoolWithSize
+      #75: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls pools.newBufioWriterPoolWithSize
+      #76: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls registry.init
+      #77: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which eventually calls runtime.init
+      #78: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls stdcopy.StdCopy
+      #79: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls stdcopy.init
+      #80: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls stdcopy.init
+      #81: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init, which calls strslice.init
+      #82: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls swarm.init
+      #83: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Chtimes
+      #84: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.LUtimesNano
+      #85: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls system.Lgetxattr
+      #86: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Lsetxattr
+      #87: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Mkdev
+      #88: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.MkdirAll
+      #89: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Mknod
+      #90: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.OpenFileSequential
+      #91: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls system.OpenSequential
+      #92: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Stat
+      #93: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.GID
+      #94: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.IsDir
+      #95: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.Mode
+      #96: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.UID
+      #97: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls system.init
+      #98: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls time.init
+      #99: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which calls types.init
+      #100: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls versions.GreaterThan
+      #101: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls versions.LessThan
+      #102: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls versions.init
+      #103: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls volume.init
+
+Vulnerability #26: GO-2023-1700
+    Docker Swarm encrypted overlay network traffic may be unencrypted in
+    github.com/docker/docker
+  More info: https://pkg.go.dev/vuln/GO-2023-1700
+  Module: github.com/docker/docker
+    Found in: github.com/docker/docker@v20.10.21+incompatible
+    Fixed in: github.com/docker/docker@v20.10.24+incompatible
+    Example traces found:
+      #1: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls api.init
+      #2: pkg/docker/dockerutil/dockerutil.go:584:36: dockerutil.CopyFromContainer calls archive.NewDefaultArchiver
+      #3: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar
+      #4: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls archive.TarWithOptions
+      #5: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which calls archive.TarWithOptions
+      #6: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar
+      #7: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init
+      #8: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init, which calls blkiodev.init
+      #9: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do, which eventually calls client.CheckRedirect
+      #10: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which calls client.Client.ImageLoad
+      #11: pkg/imagebuilder/internalbuilder/engine.go:192:25: internalbuilder.Engine.Build calls daemon.Tag, which calls client.Client.ImageTag
+      #12: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls client.Client.NegotiateAPIVersion
+      #13: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls client.NewClientWithOpts
+      #14: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls client.errConnectionFailed.Error
+      #15: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which calls client.init
+      #16: pkg/app/master/inspectors/container/container_inspector.go:899:83: container.Inspector.isHostNetworked calls container.NetworkMode.IsHost
+      #17: pkg/app/master/inspectors/container/container_inspector.go:586:68: container.Inspector.RunContainer calls container.NetworkMode.IsUserDefined
+      #18: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init
+      #19: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls errdefs.FromStatusCode
+      #20: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errConflict.Unwrap
+      #21: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errForbidden.Unwrap
+      #22: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errInvalidParameter.Unwrap
+      #23: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errNotFound.Unwrap
+      #24: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errNotImplemented.Unwrap
+      #25: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errNotModified.Unwrap
+      #26: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errSystem.Unwrap
+      #27: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errUnauthorized.Unwrap
+      #28: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errUnavailable.Unwrap
+      #29: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errUnknown.Unwrap
+      #30: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls errdefs.init
+      #31: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls events.init
+      #32: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls fileutils.Matches
+      #33: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls fileutils.NewPatternMatcher
+      #34: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.Pattern.Exclusion
+      #35: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.Pattern.String
+      #36: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.PatternMatcher.Exclusions
+      #37: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.PatternMatcher.Matches
+      #38: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.PatternMatcher.Patterns
+      #39: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls fileutils.init
+      #40: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls filters.init
+      #41: pkg/app/master/docker/dockerclient/client.go:107:40: dockerclient.New calls dockerclient.NewClientFromEnv, which eventually calls homedir.Get
+      #42: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls homedir.init
+      #43: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls idtools.IdentityMapping.Empty
+      #44: pkg/docker/dockerutil/dockerutil.go:595:32: dockerutil.CopyFromContainer calls idtools.IdentityMapping.GIDs
+      #45: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls idtools.IdentityMapping.RootPair
+      #46: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls idtools.IdentityMapping.ToContainer
+      #47: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls idtools.IdentityMapping.ToHost
+      #48: pkg/docker/dockerutil/dockerutil.go:594:32: dockerutil.CopyFromContainer calls idtools.IdentityMapping.UIDs
+      #49: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls idtools.MkdirAllAndChownNew
+      #50: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls idtools.NewIDMappingsFromMaps
+      #51: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls idtools.init
+      #52: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls image.init
+      #53: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls ioutils.NewReadCloserWrapper
+      #54: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls ioutils.NewWriteCloserWrapper
+      #55: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls ioutils.ReadCloserWrapper.Close
+      #56: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls ioutils.init
+      #57: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls ioutils.writeCloserWrapper.Close
+      #58: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls jsonmessage.DisplayJSONMessagesStream
+      #59: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls jsonmessage.DisplayJSONMessagesToStream
+      #60: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls jsonmessage.JSONError.Error
+      #61: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls jsonmessage.init
+      #62: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init, which calls mount.init
+      #63: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which eventually calls network.init
+      #64: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.BufioReaderPool.Get
+      #65: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.BufioReaderPool.NewReadCloserWrapper
+      #66: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.BufioReaderPool.Put
+      #67: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.BufioWriterPool.Get
+      #68: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.BufioWriterPool.NewWriteCloserWrapper
+      #69: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.BufioWriterPool.Put
+      #70: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.NewReadCloserWrapper
+      #71: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.NewWriteCloserWrapper
+      #72: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls pools.init
+      #73: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls pools.newBufferPoolWithSize
+      #74: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls pools.newBufioReaderPoolWithSize
+      #75: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls pools.newBufioWriterPoolWithSize
+      #76: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls registry.init
+      #77: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which eventually calls runtime.init
+      #78: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls stdcopy.StdCopy
+      #79: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls stdcopy.init
+      #80: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls stdcopy.init
+      #81: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init, which calls strslice.init
+      #82: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls swarm.init
+      #83: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Chtimes
+      #84: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.LUtimesNano
+      #85: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls system.Lgetxattr
+      #86: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Lsetxattr
+      #87: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Mkdev
+      #88: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.MkdirAll
+      #89: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Mknod
+      #90: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.OpenFileSequential
+      #91: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls system.OpenSequential
+      #92: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Stat
+      #93: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.GID
+      #94: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.IsDir
+      #95: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.Mode
+      #96: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.UID
+      #97: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls system.init
+      #98: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls time.init
+      #99: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which calls types.init
+      #100: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls versions.GreaterThan
+      #101: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls versions.LessThan
+      #102: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls versions.init
+      #103: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls volume.init
+
+Vulnerability #27: GO-2023-1699
+    Docker Swarm encrypted overlay network may be unauthenticated in
+    github.com/docker/docker
+  More info: https://pkg.go.dev/vuln/GO-2023-1699
+  Module: github.com/docker/docker
+    Found in: github.com/docker/docker@v20.10.21+incompatible
+    Fixed in: github.com/docker/docker@v20.10.24+incompatible
+    Example traces found:
+      #1: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls api.init
+      #2: pkg/docker/dockerutil/dockerutil.go:584:36: dockerutil.CopyFromContainer calls archive.NewDefaultArchiver
+      #3: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar
+      #4: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which calls archive.TarWithOptions
+      #5: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls archive.TarWithOptions
+      #6: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar
+      #7: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init
+      #8: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init, which calls blkiodev.init
+      #9: pkg/app/master/version/version.go:196:24: version.Check calls http.Client.Do, which eventually calls client.CheckRedirect
+      #10: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which calls client.Client.ImageLoad
+      #11: pkg/imagebuilder/internalbuilder/engine.go:192:25: internalbuilder.Engine.Build calls daemon.Tag, which calls client.Client.ImageTag
+      #12: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls client.Client.NegotiateAPIVersion
+      #13: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls client.NewClientWithOpts
+      #14: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls client.errConnectionFailed.Error
+      #15: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which calls client.init
+      #16: pkg/app/master/inspectors/container/container_inspector.go:899:83: container.Inspector.isHostNetworked calls container.NetworkMode.IsHost
+      #17: pkg/app/master/inspectors/container/container_inspector.go:586:68: container.Inspector.RunContainer calls container.NetworkMode.IsUserDefined
+      #18: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init
+      #19: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls errdefs.FromStatusCode
+      #20: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errConflict.Unwrap
+      #21: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errForbidden.Unwrap
+      #22: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errInvalidParameter.Unwrap
+      #23: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errNotFound.Unwrap
+      #24: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errNotImplemented.Unwrap
+      #25: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errNotModified.Unwrap
+      #26: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errSystem.Unwrap
+      #27: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errUnauthorized.Unwrap
+      #28: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errUnavailable.Unwrap
+      #29: pkg/app/master/commands/build/handler.go:631:16: build.OnCommand calls errors.As, which calls errdefs.errUnknown.Unwrap
+      #30: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls errdefs.init
+      #31: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls events.init
+      #32: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls fileutils.Matches
+      #33: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls fileutils.NewPatternMatcher
+      #34: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.Pattern.Exclusion
+      #35: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.Pattern.String
+      #36: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.PatternMatcher.Exclusions
+      #37: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.PatternMatcher.Matches
+      #38: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls fileutils.PatternMatcher.Patterns
+      #39: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls fileutils.init
+      #40: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls filters.init
+      #41: pkg/app/master/docker/dockerclient/client.go:107:40: dockerclient.New calls dockerclient.NewClientFromEnv, which eventually calls homedir.Get
+      #42: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls homedir.init
+      #43: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls idtools.IdentityMapping.Empty
+      #44: pkg/docker/dockerutil/dockerutil.go:595:32: dockerutil.CopyFromContainer calls idtools.IdentityMapping.GIDs
+      #45: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls idtools.IdentityMapping.RootPair
+      #46: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls idtools.IdentityMapping.ToContainer
+      #47: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls idtools.IdentityMapping.ToHost
+      #48: pkg/docker/dockerutil/dockerutil.go:594:32: dockerutil.CopyFromContainer calls idtools.IdentityMapping.UIDs
+      #49: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls idtools.MkdirAllAndChownNew
+      #50: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls idtools.NewIDMappingsFromMaps
+      #51: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls idtools.init
+      #52: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls image.init
+      #53: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls ioutils.NewReadCloserWrapper
+      #54: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls ioutils.NewWriteCloserWrapper
+      #55: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls ioutils.ReadCloserWrapper.Close
+      #56: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls ioutils.init
+      #57: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls ioutils.writeCloserWrapper.Close
+      #58: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls jsonmessage.DisplayJSONMessagesStream
+      #59: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls jsonmessage.DisplayJSONMessagesToStream
+      #60: pkg/app/master/commands/common.go:243:29: commands.RunHostExecProbes calls jsonmessage.JSONError.Error
+      #61: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls jsonmessage.init
+      #62: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init, which calls mount.init
+      #63: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which eventually calls network.init
+      #64: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.BufioReaderPool.Get
+      #65: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.BufioReaderPool.NewReadCloserWrapper
+      #66: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.BufioReaderPool.Put
+      #67: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.BufioWriterPool.Get
+      #68: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.BufioWriterPool.NewWriteCloserWrapper
+      #69: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.BufioWriterPool.Put
+      #70: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls pools.NewReadCloserWrapper
+      #71: pkg/docker/dockerutil/dockerutil.go:419:29: dockerutil.CopyToVolume calls archive.Tar, which eventually calls pools.NewWriteCloserWrapper
+      #72: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls pools.init
+      #73: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls pools.newBufferPoolWithSize
+      #74: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls pools.newBufioReaderPoolWithSize
+      #75: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls pools.newBufioWriterPoolWithSize
+      #76: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls registry.init
+      #77: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which eventually calls runtime.init
+      #78: pkg/app/master/builder/image_builder.go:365:31: builder.ImageBuilder.Build calls dockerclient.Client.BuildImage, which eventually calls stdcopy.StdCopy
+      #79: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls stdcopy.init
+      #80: pkg/test/e2e/sensor/sensor.go:516:27: sensor.Sensor.PrintState calls json.Encoder.Encode, which eventually calls stdcopy.init
+      #81: pkg/app/master/inspectors/container/container_inspector.go:33:2: container.init calls container.init, which calls strslice.init
+      #82: pkg/test/e2e/sensor/docker.go:13:2: sensor.init calls dockerclient.init, which calls swarm.init
+      #83: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Chtimes
+      #84: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.LUtimesNano
+      #85: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls system.Lgetxattr
+      #86: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Lsetxattr
+      #87: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Mkdev
+      #88: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.MkdirAll
+      #89: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Mknod
+      #90: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.OpenFileSequential
+      #91: pkg/util/fsutil/fsutil.go:1303:15: fsutil.ArchiveDir calls filepath.Walk, which eventually calls system.OpenSequential
+      #92: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.Stat
+      #93: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.GID
+      #94: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.IsDir
+      #95: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.Mode
+      #96: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls system.StatT.UID
+      #97: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls system.init
+      #98: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls time.init
+      #99: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which calls types.init
+      #100: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls versions.GreaterThan
+      #101: pkg/imagebuilder/internalbuilder/engine.go:171:44: internalbuilder.Engine.Build calls daemon.Write, which eventually calls versions.LessThan
+      #102: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls versions.init
+      #103: pkg/imagebuilder/internalbuilder/engine.go:15:2: internalbuilder.init calls daemon.init, which eventually calls volume.init
+
+Vulnerability #28: GO-2023-1683
+    AppArmor bypass with symlinked /proc in github.com/opencontainers/runc
+  More info: https://pkg.go.dev/vuln/GO-2023-1683
+  Module: github.com/opencontainers/runc
+    Found in: github.com/opencontainers/runc@v1.0.2
+    Fixed in: github.com/opencontainers/runc@v1.1.5
+    Example traces found:
+      #1: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls user.init
+
+Vulnerability #29: GO-2023-1682
+    Rootless: /sys/fs/cgroup is writable when cgroupns isn't unshared in
+    github.com/opencontainers/runc
+  More info: https://pkg.go.dev/vuln/GO-2023-1682
+  Module: github.com/opencontainers/runc
+    Found in: github.com/opencontainers/runc@v1.0.2
+    Fixed in: github.com/opencontainers/runc@v1.1.5
+    Example traces found:
+      #1: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls user.init
+
+Vulnerability #30: GO-2023-1627
+    Opencontainers runc Incorrect Authorization vulnerability in
+    github.com/opencontainers/runc
+  More info: https://pkg.go.dev/vuln/GO-2023-1627
+  Module: github.com/opencontainers/runc
+    Found in: github.com/opencontainers/runc@v1.0.2
+    Fixed in: github.com/opencontainers/runc@v1.1.5
+    Example traces found:
+      #1: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls user.init
+
+Vulnerability #31: GO-2022-1147
+    containerd CRI stream server vulnerable to host memory exhaustion via
+    terminal in github.com/containerd/containerd
+  More info: https://pkg.go.dev/vuln/GO-2022-1147
+  Module: github.com/containerd/containerd
+    Found in: github.com/containerd/containerd@v1.5.8
+    Fixed in: github.com/containerd/containerd@v1.5.16
+    Example traces found:
+      #1: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls log.init
+      #2: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls sys.init
+      #3: pkg/app/sensor/monitors/composite.go:232:15: monitors.monitor.Done calls sync.Once.Do, which eventually calls userns.RunningInUserNS
+      #4: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls userns.RunningInUserNS
+      #5: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls userns.init
+
+Vulnerability #32: GO-2022-0482
+    containerd CRI plugin: Host memory exhaustion through ExecSync in
+    github.com/containerd/containerd
+  More info: https://pkg.go.dev/vuln/GO-2022-0482
+  Module: github.com/containerd/containerd
+    Found in: github.com/containerd/containerd@v1.5.8
+    Fixed in: github.com/containerd/containerd@v1.5.13
+    Example traces found:
+      #1: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls log.init
+      #2: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls sys.init
+      #3: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls userns.RunningInUserNS
+      #4: pkg/app/sensor/monitors/composite.go:232:15: monitors.monitor.Done calls sync.Once.Do, which eventually calls userns.RunningInUserNS
+      #5: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls userns.init
+
+Vulnerability #33: GO-2022-0452
+    Default inheritable capabilities for linux container should be empty in
+    github.com/opencontainers/runc
+  More info: https://pkg.go.dev/vuln/GO-2022-0452
+  Module: github.com/opencontainers/runc
+    Found in: github.com/opencontainers/runc@v1.0.2
+    Fixed in: github.com/opencontainers/runc@v1.1.2
+    Example traces found:
+      #1: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls user.init
+
+Vulnerability #34: GO-2022-0344
+    containerd CRI plugin: Insecure handling of image volumes in
+    github.com/containerd/containerd
+  More info: https://pkg.go.dev/vuln/GO-2022-0344
+  Module: github.com/containerd/containerd
+    Found in: github.com/containerd/containerd@v1.5.8
+    Fixed in: github.com/containerd/containerd@v1.5.10
+    Example traces found:
+      #1: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls log.init
+      #2: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls sys.init
+      #3: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls userns.RunningInUserNS
+      #4: pkg/app/sensor/monitors/composite.go:232:15: monitors.monitor.Done calls sync.Once.Do, which eventually calls userns.RunningInUserNS
+      #5: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls userns.init
+
+Vulnerability #35: GO-2022-0278
+    Unprivileged pod using `hostPath` can side-step active LSM when it is
+    SELinux in github.com/containerd/containerd
+  More info: https://pkg.go.dev/vuln/GO-2022-0278
+  Module: github.com/containerd/containerd
+    Found in: github.com/containerd/containerd@v1.5.8
+    Fixed in: github.com/containerd/containerd@v1.5.9
+    Example traces found:
+      #1: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls log.init
+      #2: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which calls sys.init
+      #3: pkg/app/sensor/monitors/composite.go:232:15: monitors.monitor.Done calls sync.Once.Do, which eventually calls userns.RunningInUserNS
+      #4: pkg/docker/dockerutil/dockerutil.go:597:18: dockerutil.CopyFromContainer calls archive.Untar, which eventually calls userns.RunningInUserNS
+      #5: pkg/docker/dockerutil/dockerutil.go:14:2: dockerutil.init calls archive.init, which eventually calls userns.init
+
+Your code is affected by 35 vulnerabilities from 4 modules and the Go standard library.
+This scan also found 10 vulnerabilities in packages you import and 14
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.
