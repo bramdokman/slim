@@ -1,5 +1,88 @@
-**
+# Security-focused .dockerignore
+# Exclude sensitive files from Docker context
+
+# Version control
+.git
+.gitignore
+.gitmodules
+.github/
+
+# Documentation that might contain sensitive info
+*.md
+docs/
+examples/
+
+# Development files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+build/
+dist/
+*.tar.gz
+*.zip
+
+# Allow specific build artifacts needed for container
 !dist_linux/**
 !build/package/docker/.ds.container.d3e2c84f976743bdb92a7044ef12e381
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+.tmp/
+
+# Test files and coverage
+test/
+*_test.go
+coverage.out
+*.test
+
+# Security scanning results
+*.sarif
+security-report.*
+
+# Configuration files that might contain secrets
+.env
+.env.*
+config/local.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
 **/.DS_Store
 **/*.command
+
+# Go specific
+vendor/
+go.sum
+.mod/
+
+# CI/CD files
+.travis.yml
+.circleci/
+.gitlab-ci.yml
+jenkins/
+azure-pipelines.yml
+
+# IDE files
+*.code-workspace
+.vscode/settings.json
+
+# Dependency directories
+node_modules/
+.npm/
+.cache/

@@ -1,0 +1,134 @@
+# GolangCI-Lint configuration with security focus
+run:
+  timeout: 10m
+  modules-download-mode: readonly
+  go: '1.23'
+
+output:
+  format: tab
+  print-issued-lines: true
+  print-linter-name: true
+  uniq-by-line: true
+
+linters:
+  enable:
+    # Security-focused linters
+    - gosec        # Security issues
+    - gas          # Security issues (alias for gosec)
+
+    # Code quality linters that help with security
+    - errcheck     # Unchecked errors
+    - govet        # Standard Go vet
+    - ineffassign  # Ineffectual assignments
+    - staticcheck  # Static analysis
+    - unused       # Unused code
+    - deadcode     # Dead code
+    - varcheck     # Unused global variables
+    - structcheck  # Unused struct fields
+    - typecheck    # Type checking
+
+    # Best practices
+    - gofmt        # Code formatting
+    - goimports    # Import formatting
+    - misspell     # Spelling mistakes
+    - unconvert    # Unnecessary type conversions
+    - goconst      # Repeated strings as constants
+    - gocyclo      # Cyclomatic complexity
+    - dupl         # Code duplication
+
+    # Performance and reliability
+    - prealloc     # Slice preallocation
+    - bodyclose    # HTTP response body closing
+    - rowserrcheck # SQL rows.Err checking
+    - sqlclosecheck # SQL close checking
+
+linters-settings:
+  gosec:
+    # Enable all security rules
+    includes:
+      - G101 # Hardcoded credentials
+      - G102 # Binding to all interfaces
+      - G103 # Audit the use of unsafe block
+      - G104 # Audit errors not checked
+      - G105 # Audit the use of math/big.Int.Exp
+      - G106 # Audit the use of ssh.InsecureIgnoreHostKey
+      - G107 # Url provided to HTTP request as taint input
+      - G108 # Profiling endpoint automatically exposed
+      - G109 # Potential Integer overflow made by strconv.Atoi result conversion
+      - G110 # Potential DoS vulnerability via decompression bomb
+      - G201 # SQL query construction using format string
+      - G202 # SQL query construction using string concatenation
+      - G203 # Use of unescaped data in HTML templates
+      - G204 # Audit use of command execution
+      - G301 # Poor file permissions used when creating a directory
+      - G302 # Poor file permissions used with chmod
+      - G303 # Creating tempfile using a predictable path
+      - G304 # File path provided as taint input
+      - G305 # File traversal when extracting zip/tar archive
+      - G306 # Poor file permissions used when writing to a new file
+      - G307 # Deferring a method which returns an error
+      - G401 # Detect the usage of DES, RC4, MD5 or SHA1
+      - G402 # Look for bad TLS connection settings
+      - G403 # Ensure minimum RSA key length of 2048 bits
+      - G404 # Insecure random number source (rand)
+      - G501 # Import blocklist: crypto/md5
+      - G502 # Import blocklist: crypto/des
+      - G503 # Import blocklist: crypto/rc4
+      - G504 # Import blocklist: net/http/cgi
+      - G505 # Import blocklist: crypto/sha1
+      - G601 # Implicit memory aliasing of items from a range statement
+
+  gocyclo:
+    min-complexity: 15
+
+  dupl:
+    threshold: 100
+
+  goconst:
+    min-len: 3
+    min-occurrences: 3
+
+  misspell:
+    locale: US
+
+  unused:
+    check-exported: false
+
+  unparam:
+    check-exported: false
+
+  nakedret:
+    max-func-lines: 30
+
+  prealloc:
+    simple: true
+    range-loops: true
+    for-loops: false
+
+issues:
+  exclude-rules:
+    # Exclude some linters from running on tests files
+    - path: _test\.go
+      linters:
+        - gosec
+        - dupl
+        - gocyclo
+
+    # Exclude vendor directories
+    - path: vendor/
+      linters:
+        - gosec
+        - errcheck
+        - staticcheck
+
+  exclude:
+    # Allow certain common patterns that may trigger false positives
+    - "Error return value of .((os\\.)?std(out|err)\\..*|.*Close|.*Flush|os\\.Remove(All)?|.*printf?|os\\.(Un)?Setenv). is not checked"
+
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  new: false
+
+severity:
+  default-severity: error
+  case-sensitive: false
