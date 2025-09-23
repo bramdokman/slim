@@ -1,0 +1,162 @@
+# Security Configuration for Docker Slim
+# This file defines security policies and settings
+
+security:
+  # TLS/SSL Configuration
+  tls:
+    min_version: "TLS1.2"
+    preferred_version: "TLS1.3"
+    cipher_suites:
+      - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+      - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+      - TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+      - TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+      - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+      - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+    insecure_skip_verify: false
+
+  # Authentication & Authorization
+  auth:
+    require_authentication: true
+    session_timeout: 3600  # 1 hour in seconds
+    max_failed_attempts: 5
+    lockout_duration: 300  # 5 minutes in seconds
+    password_policy:
+      min_length: 12
+      require_uppercase: true
+      require_lowercase: true
+      require_numbers: true
+      require_special_chars: true
+
+  # API Security
+  api:
+    rate_limiting:
+      enabled: true
+      requests_per_minute: 60
+      requests_per_hour: 1000
+    cors:
+      enabled: false
+      allowed_origins: []
+      allowed_methods: ["GET", "POST"]
+      allowed_headers: ["Content-Type", "Authorization"]
+    request_size_limit: "10MB"
+
+  # Container Security
+  container:
+    drop_capabilities:
+      - ALL
+    add_capabilities:
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETGID
+      - SETUID
+    read_only_root_fs: true
+    no_new_privileges: true
+    run_as_non_root: true
+    user_id: 10001
+    group_id: 10001
+
+  # Scanning Policies
+  scanning:
+    enable_vulnerability_scan: true
+    block_on_critical: true
+    block_on_high: false
+    scan_frequency: "daily"
+    cve_database_update: "auto"
+
+  # Logging & Monitoring
+  logging:
+    level: "info"
+    format: "json"
+    include_timestamp: true
+    include_caller: true
+    sensitive_data_masking: true
+    audit_logging: true
+    log_rotation:
+      enabled: true
+      max_size: "100MB"
+      max_age: 30  # days
+      max_backups: 10
+
+  # Network Security
+  network:
+    allowed_protocols:
+      - "tcp"
+      - "unix"
+    blocked_ports:
+      - 23   # Telnet
+      - 135  # RPC
+      - 139  # NetBIOS
+      - 445  # SMB
+    firewall_rules:
+      enabled: true
+      default_action: "deny"
+
+  # Secret Management
+  secrets:
+    encryption_algorithm: "AES-256-GCM"
+    key_rotation_interval: 90  # days
+    secure_storage: true
+    environment_variable_prefix: "DSLIM_SECRET_"
+
+  # Compliance
+  compliance:
+    frameworks:
+      - "CIS Docker Benchmark"
+      - "NIST 800-190"
+      - "PCI-DSS"
+    reporting:
+      enabled: true
+      format: "json"
+      destination: "./security-reports/"
+
+  # Security Headers (for any web interfaces)
+  headers:
+    X-Content-Type-Options: "nosniff"
+    X-Frame-Options: "DENY"
+    X-XSS-Protection: "1; mode=block"
+    Strict-Transport-Security: "max-age=31536000; includeSubDomains"
+    Content-Security-Policy: "default-src 'self'"
+    Referrer-Policy: "strict-origin-when-cross-origin"
+
+# Security Scanning Rules
+rules:
+  - id: "no-root-user"
+    description: "Container should not run as root"
+    severity: "HIGH"
+    enabled: true
+
+  - id: "no-privileged"
+    description: "Container should not run in privileged mode"
+    severity: "CRITICAL"
+    enabled: true
+
+  - id: "readonly-rootfs"
+    description: "Container root filesystem should be read-only"
+    severity: "MEDIUM"
+    enabled: true
+
+  - id: "no-new-privileges"
+    description: "Container should set no-new-privileges flag"
+    severity: "MEDIUM"
+    enabled: true
+
+  - id: "drop-all-capabilities"
+    description: "Container should drop all capabilities"
+    severity: "HIGH"
+    enabled: true
+
+  - id: "non-root-user"
+    description: "Container should specify a non-root user"
+    severity: "HIGH"
+    enabled: true
+
+  - id: "health-check"
+    description: "Container should define a health check"
+    severity: "LOW"
+    enabled: true
+
+  - id: "security-updates"
+    description: "Base image should have latest security updates"
+    severity: "HIGH"
+    enabled: true

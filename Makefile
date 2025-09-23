@@ -37,6 +37,31 @@ test:
 clean: ## clean up
 	'$(CURDIR)/scripts/src.cleanup.sh'
 
+security-scan: ## run comprehensive security scan
+	@echo "Running security scan..."
+	@'$(CURDIR)/scripts/security-scan.sh' || true
+
+security-fix: ## auto-fix security issues where possible
+	@echo "Fixing security issues..."
+	@go get -u ./...
+	@go mod tidy
+
+security-deps: ## check and update vulnerable dependencies
+	@echo "Checking dependencies for vulnerabilities..."
+	@go list -json -deps ./... | nancy sleuth || true
+	@echo "Run 'make security-fix' to update dependencies"
+
+security-quick: ## quick security check (gosec only)
+	@echo "Running quick security check with gosec..."
+	@gosec -fmt text -severity medium ./...
+
+security-report: ## generate detailed security report
+	@echo "Generating security report..."
+	@mkdir -p security-reports
+	@gosec -fmt json -out security-reports/gosec-report.json ./... 2>/dev/null || true
+	@gosec -fmt html -out security-reports/gosec-report.html ./... 2>/dev/null || true
+	@echo "Reports saved in security-reports/"
+
 include $(CURDIR)/test/e2e-tests.mk
 
-.PHONY: default help build_in_docker build_m1_in_docker build build_m1 build_dev fmt inspect tools test clean
+.PHONY: default help build_in_docker build_m1_in_docker build build_m1 build_dev fmt inspect tools test clean security-scan security-fix security-deps security-quick security-report

@@ -15,3 +15,10 @@ dist_mac.zip
 *.swp
 *.swo
 slim.report.json
+
+# Security
+security-reports/
+*.sarif
+gosec-results.json
+trivy-results.json
+snyk-results.json
