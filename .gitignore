@@ -15,3 +15,55 @@ dist_mac.zip
 *.swp
 *.swo
 slim.report.json
+
+# Security and sensitive files
+*.key
+*.pem
+*.cert
+*.crt
+*.p12
+*.pfx
+.env
+.env.local
+.env.*.local
+secrets/
+credentials/
+private/
+
+# Security scan reports
+security-scan-results/
+vulnerability-reports/
+*.sarif
+gosec-results.json
+trivy-results.json
+grype-results.json
+snyk-report.json
+
+# IDE and tool configurations with potential secrets
+.vscode/settings.json
+.idea/workspace.xml
+*.sublime-workspace
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+*~
+
+# Log files that might contain sensitive data
+*.log
+logs/
+*.audit
+
+# Coverage and test reports
+coverage/
+*.cover
+*.coverage
+.nyc_output/
+htmlcov/
+
+# Temporary files
+tmp/
+temp/
+*.tmp

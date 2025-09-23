@@ -1,0 +1,212 @@
+# golangci-lint configuration for security and code quality
+run:
+  timeout: 10m
+  tests: true
+  build-tags:
+    - security
+  skip-dirs:
+    - vendor
+    - third_party
+    - testdata
+    - examples
+
+linters:
+  enable:
+    # Security linters
+    - gosec
+    - exportloopref
+
+    # Error and bug detection
+    - errcheck
+    - staticcheck
+    - govet
+    - typecheck
+    - ineffassign
+    - unparam
+
+    # Code quality and style
+    - gofmt
+    - goimports
+    - revive
+    - misspell
+    - unconvert
+    - dupl
+    - goconst
+    - gocyclo
+    - gocognit
+    - funlen
+    - lll
+    - nakedret
+
+    # Performance
+    - prealloc
+    - bodyclose
+    - noctx
+
+    # Best practices
+    - gocritic
+    - exhaustive
+    - godot
+    - nolintlint
+    - dogsled
+    - asciicheck
+    - stylecheck
+    - durationcheck
+    - errorlint
+    - forcetypeassert
+    - makezero
+    - nilerr
+    - predeclared
+    - tparallel
+    - thelper
+    - wastedassign
+    - whitespace
+
+  disable:
+    - deadcode # deprecated
+    - structcheck # deprecated
+    - varcheck # deprecated
+    - ifshort # deprecated
+    - nosnakecase # deprecated
+    - golint # deprecated
+    - maligned # deprecated
+    - scopelint # deprecated
+    - interfacer # deprecated
+
+linters-settings:
+  # Security settings
+  gosec:
+    severity: medium
+    confidence: medium
+    excludes:
+      - G104 # Unhandled errors - handled by errcheck
+    config:
+      global:
+        audit: true
+
+  # Error checking settings
+  errcheck:
+    check-type-assertions: true
+    check-blank: true
+    exclude-functions:
+      - io.Copy
+      - fmt.Fprintf
+
+  # Code complexity settings
+  gocyclo:
+    min-complexity: 15
+
+  gocognit:
+    min-complexity: 20
+
+  funlen:
+    lines: 100
+    statements: 60
+
+  # Line length settings
+  lll:
+    line-length: 120
+    tab-width: 4
+
+  # Import settings
+  goimports:
+    local-prefixes: github.com/docker-slim/docker-slim
+
+  # Duplication settings
+  dupl:
+    threshold: 100
+
+  # Constant settings
+  goconst:
+    min-len: 3
+    min-occurrences: 3
+
+  # Naked return settings
+  nakedret:
+    max-func-lines: 30
+
+  # Preallocation settings
+  prealloc:
+    simple: true
+    range-loops: true
+    for-loops: true
+
+  # Style check settings
+  stylecheck:
+    checks: ["all", "-ST1003"]
+    initialisms: ["HTTP", "ID", "JSON", "URL", "URI", "API", "SQL", "DNS", "EOF", "LHS", "RHS", "RPC", "SLA", "SSH", "TCP", "TLS", "UDP", "UI", "UID", "UUID", "URI", "URL", "UTF8", "VM", "XML", "YAML"]
+
+  # Revive settings
+  revive:
+    confidence: 0.8
+    severity: warning
+    enable-all-rules: false
+    rules:
+      - name: blank-imports
+      - name: context-as-argument
+      - name: context-keys-type
+      - name: dot-imports
+      - name: error-return
+      - name: error-strings
+      - name: error-naming
+      - name: exported
+      - name: if-return
+      - name: increment-decrement
+      - name: var-naming
+      - name: var-declaration
+      - name: package-comments
+      - name: range
+      - name: receiver-naming
+      - name: time-naming
+      - name: unexported-return
+      - name: indent-error-flow
+      - name: errorf
+      - name: empty-block
+      - name: superfluous-else
+      - name: unused-parameter
+      - name: unreachable-code
+      - name: redefines-builtin-id
+
+issues:
+  # Exclude some linters from specific files
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - gosec
+        - dupl
+        - funlen
+        - goconst
+
+    - path: test/
+      linters:
+        - gosec
+        - errcheck
+
+    - path: cmd/
+      linters:
+        - gocyclo
+        - funlen
+
+  # Maximum issues count per one linter
+  max-issues-per-linter: 50
+
+  # Maximum count of issues with the same text
+  max-same-issues: 10
+
+  # Show only new issues
+  new: false
+
+  # Fix found issues (if it's supported by the linter)
+  fix: false
+
+severity:
+  default-severity: warning
+  case-sensitive: false
+  rules:
+    - linters:
+      - gosec
+      severity: error
+    - linters:
+      - errcheck
+      - staticcheck
+      severity: error

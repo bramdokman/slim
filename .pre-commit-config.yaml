@@ -1,0 +1,122 @@
+# Pre-commit hooks for security and code quality
+repos:
+  # Security scanning
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.4.0
+    hooks:
+      - id: detect-secrets
+        args: ['--baseline', '.secrets.baseline']
+        exclude: .*\.lock|go\.sum|vendor/.*
+
+  # Go security checks
+  - repo: https://github.com/securego/gosec
+    rev: v2.18.2
+    hooks:
+      - id: gosec
+        args: ['-fmt=json', '-out=gosec-report.json', '-stdout', '-verbose=text']
+
+  # General security
+  - repo: https://github.com/zricethezav/gitleaks
+    rev: v8.18.1
+    hooks:
+      - id: gitleaks
+        args: ['--verbose']
+
+  # YAML/JSON validation
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: check-yaml
+        args: ['--unsafe']
+      - id: check-json
+      - id: check-toml
+      - id: check-xml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+        args: ['--maxkb=1000']
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-executables-have-shebangs
+      - id: check-symlinks
+      - id: destroyed-symlinks
+      - id: mixed-line-ending
+        args: ['--fix=lf']
+
+  # Go formatting and linting
+  - repo: https://github.com/golangci/golangci-lint
+    rev: v1.55.2
+    hooks:
+      - id: golangci-lint
+        args: ['--config=.golangci.yml']
+
+  # Go imports
+  - repo: https://github.com/incu6us/goimports-reviser
+    rev: v3.6.4
+    hooks:
+      - id: goimports-reviser
+        args: ['-set-alias', '-format', '-local', 'github.com/docker-slim/docker-slim']
+
+  # Markdown linting
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.38.0
+    hooks:
+      - id: markdownlint
+        args: ['--fix']
+
+  # Shell script checks
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.9.0.6
+    hooks:
+      - id: shellcheck
+
+  # Dockerfile linting
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.12.0
+    hooks:
+      - id: hadolint
+        args: ['--ignore', 'DL3008', '--ignore', 'DL3009']
+
+  # License detection
+  - repo: https://github.com/Lucas-C/pre-commit-hooks
+    rev: v1.5.4
+    hooks:
+      - id: insert-license
+        files: \.go$
+        args:
+          - --license-filepath
+          - LICENSE
+          - --comment-style
+          - //
+        exclude: vendor/.*|test/.*
+
+  # Security policy enforcement
+  - repo: local
+    hooks:
+      - id: security-check
+        name: Security Policy Check
+        entry: sh -c 'if [ ! -f SECURITY.md ]; then echo "SECURITY.md is missing!" && exit 1; fi'
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: go-mod-tidy
+        name: Go Mod Tidy
+        entry: sh -c 'if command -v go >/dev/null 2>&1; then go mod tidy; fi'
+        language: system
+        pass_filenames: false
+        files: go\.mod$
+
+      - id: go-mod-verify
+        name: Go Mod Verify
+        entry: sh -c 'if command -v go >/dev/null 2>&1; then go mod verify; fi'
+        language: system
+        pass_filenames: false
+        files: go\.mod$
+
+# Configuration
+default_language_version:
+  python: python3
+
+fail_fast: false
