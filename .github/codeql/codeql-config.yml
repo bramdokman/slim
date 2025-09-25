@@ -1,0 +1,62 @@
+name: "SlimToolkit CodeQL Configuration"
+
+# Queries to run in addition to the default suite
+queries:
+  - uses: security-and-quality
+  - uses: security-extended
+
+# Additional query packs to run
+packs:
+  - codeql/go-queries
+
+# Paths to ignore during analysis
+paths-ignore:
+  - vendor
+  - test
+  - examples
+  - '**/*_test.go'
+
+# Language-specific configuration
+languages:
+  go:
+    # Additional build steps if needed
+    build-mode: autobuild
+
+# Query filters to reduce false positives
+query-filters:
+  - exclude:
+      id: go/hardcoded-credentials
+      tags:
+        - test
+  - exclude:
+      id: go/path-injection
+      tags:
+        - controlled-input
+
+# Additional security query suites
+query-suites:
+  - name: extended-security
+    queries:
+      - go/command-injection
+      - go/sql-injection
+      - go/xss
+      - go/path-traversal
+      - go/unvalidated-url-redirection
+      - go/weak-cryptographic-algorithm
+      - go/cleartext-transmission
+      - go/insecure-randomness
+
+# Results severity configuration
+severity-threshold: medium
+
+# Database configuration
+database:
+  # Include all Go files in analysis
+  include-all-go-files: true
+
+# Autobuild configuration
+autobuild:
+  # Build commands if autobuild fails
+  build-command: |
+    go mod download
+    go build ./...

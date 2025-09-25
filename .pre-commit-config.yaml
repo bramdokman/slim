@@ -1,0 +1,89 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ['--maxkb=1000']
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-symlinks
+      - id: check-json
+      - id: check-toml
+      - id: check-xml
+      - id: mixed-line-ending
+
+  - repo: https://github.com/dnephin/pre-commit-golang
+    rev: v0.5.1
+    hooks:
+      - id: go-fmt
+      - id: go-vet
+      - id: go-imports
+      - id: go-cyclo
+        args: [-over=15]
+      - id: go-mod-tidy
+      - id: go-unit-tests
+      - id: golangci-lint
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.4.0
+    hooks:
+      - id: detect-secrets
+        args: ['--baseline', '.secrets.baseline']
+        exclude: .*\.lock|go\.sum|vendor/.*
+
+  - repo: https://github.com/zricethezav/gitleaks
+    rev: v8.18.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/trufflesecurity/trufflehog
+    rev: v3.63.5
+    hooks:
+      - id: trufflehog
+        entry: trufflehog filesystem .
+        pass_filenames: false
+
+  - repo: https://github.com/securego/gosec
+    rev: v2.18.2
+    hooks:
+      - id: gosec
+        args: ['-fmt=json', '-out=gosec-report.json', '-stdout', '-verbose=text']
+
+  - repo: https://github.com/uber/prototool
+    rev: v1.10.0
+    hooks:
+      - id: prototool-lint
+      - id: prototool-format-fix
+
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.12.0
+    hooks:
+      - id: hadolint-docker
+        args: ['--ignore', 'DL3008', '--ignore', 'DL3009']
+
+  - repo: local
+    hooks:
+      - id: go-security-check
+        name: Go Security Check
+        entry: bash -c 'go list -json -m all | go run golang.org/x/vuln/cmd/govulncheck@latest -json -'
+        language: system
+        types: [go]
+        pass_filenames: false
+
+      - id: license-check
+        name: License Check
+        entry: bash -c 'go run github.com/google/go-licenses@latest check ./...'
+        language: system
+        types: [go]
+        pass_filenames: false
+
+      - id: no-commit-to-branch
+        name: Don't commit to protected branches
+        entry: bash -c 'if [[ "$PRE_COMMIT_FROM_REF" == *"master"* ]] || [[ "$PRE_COMMIT_FROM_REF" == *"main"* ]]; then echo "Direct commits to master/main branch are not allowed"; exit 1; fi'
+        language: system
+        pass_filenames: false
+        always_run: true

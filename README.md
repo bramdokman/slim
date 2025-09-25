@@ -17,6 +17,10 @@
 
 # Optimize Your Experience with Containers. Make Your Containers Better, Smaller, More Secure and Do Less to Get There (free and open source!)
 
+[![Security Scan](https://github.com/slimtoolkit/slim/actions/workflows/security-scan.yml/badge.svg)](https://github.com/slimtoolkit/slim/actions/workflows/security-scan.yml)
+[![CodeQL](https://github.com/slimtoolkit/slim/actions/workflows/codeql.yml/badge.svg)](https://github.com/slimtoolkit/slim/security)
+[![Go Report Card](https://goreportcard.com/badge/github.com/slimtoolkit/slim)](https://goreportcard.com/report/github.com/slimtoolkit/slim)
+
 Note that **DockerSlim** is now just **Slim** (**SlimToolkit** is the full name, so it's easier to find it online) to show its growing support for additional container tools and runtimes in the cloud native ecosystem.
 
 **Slim** was created by [Kyle](https://github.com/kcq) [Quest](https://twitter.com/kcqon) and it's been improved by many [contributors](https://github.com/slimtoolkit/slim/graphs/contributors). The project is supported by [Slim.AI](https://slim.ai).
@@ -996,6 +1000,39 @@ Some of the advanced analysis options require a number of Linux kernel features 
 - "Live" image create mode - to create new images from containers where users install their applications interactively.
 
 The [`WISHLIST`](WISHLIST.md) doc includes even more potential improvements.
+
+## Security
+
+SlimToolkit takes security seriously. We've implemented comprehensive security measures to ensure your containers are not only smaller but also more secure.
+
+### Security Features
+
+- **Automated Vulnerability Scanning**: Integration with multiple security scanners (Trivy, Gosec, CodeQL)
+- **Dependency Management**: Automated dependency updates through Dependabot
+- **Secret Detection**: Automatic scanning for hardcoded credentials and API keys
+- **Static Analysis**: Comprehensive static code analysis for security issues
+- **License Compliance**: Automatic license checking for all dependencies
+- **Security Policies**: Well-defined security policies and incident response procedures
+
+### Security Scanning
+
+Run comprehensive security scans:
+```bash
+make security-scan
+```
+
+Individual security checks:
+```bash
+make security-deps     # Check for vulnerable dependencies
+make security-gosec    # Run static security analysis
+make security-trivy    # Run vulnerability scanning
+make security-secrets  # Scan for hardcoded secrets
+make security-licenses # Check license compliance
+```
+
+### Reporting Security Issues
+
+Please see our [Security Policy](SECURITY.md) for information on reporting security vulnerabilities.
 
 ## ORIGINS
 

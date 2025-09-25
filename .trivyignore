@@ -1,0 +1,21 @@
+# Trivy Ignore File
+# Format: CVE-ID or Package name
+
+# False positives or accepted risks (document why ignored)
+# Example:
+# CVE-2021-12345 # False positive - not applicable to our use case
+
+# Test dependencies only used in development
+# These don't affect production security
+*/test/*
+*/examples/*
+
+# Vendor directory - handled by Go modules
+vendor/
+
+# Documentation files
+*.md
+*.txt
+
+# Known issues being tracked
+# Add CVEs here that are being addressed in separate PRs/issues

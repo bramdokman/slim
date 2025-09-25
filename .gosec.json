@@ -1,0 +1,29 @@
+{
+  "global": {
+    "nosec": "false",
+    "audit": "true",
+    "fmt": "json",
+    "confidence": "medium",
+    "severity": "medium",
+    "quiet": "false",
+    "verbose": "true",
+    "tests": "*",
+    "exclude-dir": "vendor,test,examples",
+    "include": "G101,G102,G103,G104,G106,G107,G108,G109,G110,G201,G202,G203,G204,G301,G302,G303,G304,G305,G306,G307,G401,G402,G403,G404,G501,G502,G503,G504,G505,G601"
+  },
+  "rules": {
+    "G101": {
+      "pattern": "(?i)(api_key|apikey|secret|password|passwd|pwd|token|jwt|bearer|credentials)",
+      "ignore_entropy": false,
+      "entropy_threshold": "4.5",
+      "per_char_threshold": "3.0",
+      "truncate": "32"
+    },
+    "G104": {
+      "exclude": ["os.Exit", "fmt.Printf", "fmt.Println", "fmt.Print"]
+    },
+    "G304": {
+      "exclude": ["*.md", "*.txt", "*.json", "*.yaml", "*.yml", "*.toml"]
+    }
+  }
+}

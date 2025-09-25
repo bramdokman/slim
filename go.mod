@@ -1,6 +1,6 @@
 module github.com/docker-slim/docker-slim
 
-go 1.15
+go 1.21
 
 require (
 	github.com/armon/go-radix v1.0.0
